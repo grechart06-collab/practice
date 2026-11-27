@@ -1,9 +1,13 @@
+import logging
+
 from django.shortcuts import get_object_or_404, render
 from django.template import TemplateDoesNotExist
 from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from .forms import RegistrationForm
 from .models import Мероприятие, Registration
+
+logger = logging.getLogger(__name__)
 
 
 def index(request):
@@ -32,12 +36,15 @@ def event_detail(request, event_id):
             except IntegrityError:
                 form.add_error('email', 'Вы уже зарегистрированы на это мероприятие.')
             else:
-                send_mail(
-                    f'Заявка на мероприятие «{event.event_name}»',
-                    f"Здравствуйте, {registration.name}! Ваша заявка на мероприятие «{event.event_name}», которое состоится {event.date:%d.%m.%Y в %H:%M}, принята.",
-                    None,
-                    [registration.email],
-                )
+                try:
+                    send_mail(
+                        f'Заявка на мероприятие «{event.event_name}»',
+                        f"Здравствуйте, {registration.name}! Ваша заявка на мероприятие «{event.event_name}», которое состоится {event.date:%d.%m.%Y в %H:%M}, принята.",
+                        None,
+                        [registration.email],
+                    )
+                except Exception:
+                    logger.exception('Не удалось отправить письмо о регистрации')
                 return render(request, 'main/event_detail.html', {'event': event, 'form': RegistrationForm(), 'success': True})
 
     return render(request, 'main/event_detail.html', {'event': event, 'form': form})
