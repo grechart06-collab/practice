@@ -1,0 +1,44 @@
+[
+  {
+    "model": "main.event",
+    "pk": 1001,
+    "fields": {
+      "event_name": "Встреча сообщества",
+      "short_description": "Знакомство и общение участников",
+      "event_text": "Открытая встреча для всех желающих.",
+      "date": "2099-05-15T18:00:00+03:00",
+      "location": "Центральная библиотека",
+      "image": "",
+      "is_published": true,
+      "capacity": 50
+    }
+  },
+  {
+    "model": "main.event",
+    "pk": 1002,
+    "fields": {
+      "event_name": "Мастер-класс по фотографии",
+      "short_description": "Основы съёмки и композиции",
+      "event_text": "Практический мастер-класс для начинающих фотографов.",
+      "date": "2099-06-20T12:00:00+03:00",
+      "location": "Дом культуры",
+      "image": "",
+      "is_published": true,
+      "capacity": 25
+    }
+  },
+  {
+    "model": "main.event",
+    "pk": 1003,
+    "fields": {
+      "event_name": "Летний концерт",
+      "short_description": "Музыкальный вечер под открытым небом",
+      "event_text": "Концерт местных музыкальных коллективов.",
+      "date": "2099-07-10T19:00:00+03:00",
+      "location": "Городской парк",
+      "image": "",
+      "is_published": true,
+      "capacity": 200
+    }
+  }
+]

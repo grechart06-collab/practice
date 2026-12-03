@@ -2,7 +2,7 @@
 from django.db import models
 
 
-class Мероприятие(models.Model):
+class Event(models.Model):
     event_name = models.CharField('Название', max_length=200)
     short_description = models.CharField('Краткое описание', max_length=300, blank=True, default='')
     event_text = models.TextField('Описание мероприятия')
@@ -23,7 +23,7 @@ class Registration(models.Model):
         ('cancelled', 'Отменена'),
     ]
 
-    event = models.ForeignKey(Мероприятие, on_delete=models.CASCADE, related_name='registrations')
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='registrations')
     name = models.CharField('Имя', max_length=100)
     email = models.EmailField('Email')
     phone = models.CharField('Телефон', max_length=20, blank=True)

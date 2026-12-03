@@ -1,7 +1,12 @@
 from django.contrib import admin
-from .models import ContactMessage, Мероприятие, Registration
+from .models import ContactMessage, Event, Registration
 
-admin.site.register(Мероприятие)
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ('event_name', 'date', 'location', 'is_published')
+    list_filter = ('is_published', 'date')
+    search_fields = ('event_name', 'location')
 
 
 @admin.register(Registration)

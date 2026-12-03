@@ -4,24 +4,25 @@ from django.shortcuts import get_object_or_404, render
 from django.template import TemplateDoesNotExist
 from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
+from django.utils import timezone
 from .forms import RegistrationForm
-from .models import Мероприятие, Registration
+from .models import Event, Registration
 
 logger = logging.getLogger(__name__)
 
 
 def index(request):
-    events = Мероприятие.objects.filter(is_published=True).order_by('date')[:3]
+    events = Event.objects.filter(is_published=True, date__gte=timezone.now()).order_by('date')[:3]
     return render(request, 'main/index.html', {'events': events})
 
 
 def event_list(request):
-    events = Мероприятие.objects.filter(is_published=True).order_by('date')
+    events = Event.objects.filter(is_published=True).order_by('date')
     return render(request, 'main/events.html', {'events': events})
 
 
 def event_detail(request, event_id):
-    event = get_object_or_404(Мероприятие, id=event_id, is_published=True)
+    event = get_object_or_404(Event, id=event_id, is_published=True)
     form = RegistrationForm(request.POST or None)
 
     if request.method == 'POST' and form.is_valid():
