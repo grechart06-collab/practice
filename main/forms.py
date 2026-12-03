@@ -7,7 +7,10 @@ class RegistrationForm(forms.ModelForm):
         model = Registration
         fields = ['name', 'email', 'phone', 'comment']
         widgets = {
-            'comment': forms.Textarea(attrs={'rows': 4}),
+            'name': forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'autocomplete': 'email'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'tel'}),
+            'comment': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
         }
 
     def clean_name(self):

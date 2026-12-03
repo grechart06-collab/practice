@@ -15,7 +15,7 @@
                     <p><a href="{% url 'event_detail' event.id %}">Подробнее</a></p>
                 </article>
             {% empty %}
-                <p>Опубликованных мероприятий пока нет.</p>
+                <p class="empty-state">Ближайших мероприятий пока нет. <a href="{% url 'event_list' %}">Посмотреть все опубликованные мероприятия</a>.</p>
             {% endfor %}
         </div>
     </section>

@@ -15,14 +15,17 @@
     </article>
     <section class="registration-form">
         <h2>Регистрация</h2>
-        {% if success %}<p class="success">Ваша заявка принята.</p>{% endif %}
+        {% if success %}<p class="success" role="status">Ваша заявка принята.</p>{% endif %}
         <form method="post">
             {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="error-message" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
             {% for field in form %}
                 <div class="form-field">
                     <label for="{{ field.id_for_label }}">{{ field.label }}</label>
                     {{ field }}
-                    {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                    {% if field.errors %}<ul class="error-list" id="{{ field.auto_id }}_errors" role="alert">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
                 </div>
             {% endfor %}
             <button class="button" type="submit">Отправить заявку</button>

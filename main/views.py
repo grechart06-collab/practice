@@ -48,6 +48,11 @@ def event_detail(request, event_id):
                     logger.exception('Не удалось отправить письмо о регистрации')
                 return render(request, 'main/event_detail.html', {'event': event, 'form': RegistrationForm(), 'success': True})
 
+    for field in form:
+        if field.errors:
+            field.field.widget.attrs['aria-invalid'] = 'true'
+            field.field.widget.attrs['aria-describedby'] = f'{field.auto_id}_errors'
+
     return render(request, 'main/event_detail.html', {'event': event, 'form': form})
 
 

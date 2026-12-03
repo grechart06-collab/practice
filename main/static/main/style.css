@@ -1,8 +1,14 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f4f6f8;
     margin: 0;
     color: #333;
+    min-width: 320px;
+    overflow-wrap: anywhere;
 }
 
 main {
@@ -12,9 +18,6 @@ main {
 .site-header {
     background: #fff;
     padding: 16px max(20px, calc((100% - 1000px) / 2));
-}
-
-.site-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -27,6 +30,12 @@ main {
     margin-right: 12px;
 }
 
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
 .site-header .logo {
     color: #4a90e2;
     font-size: 22px;
@@ -37,6 +46,8 @@ a:focus-visible, .button:focus-visible {
     outline: 3px solid #4a90e2;
     outline-offset: 3px;
 }
+
+a:hover { color: #2469b2; }
 
 .intro, .section-title {
     max-width: 1000px;
@@ -63,6 +74,7 @@ a:focus-visible, .button:focus-visible {
     margin: 20px auto;
     display: grid;
     gap: 16px;
+    min-width: 0;
 }
 
 .event-card {
@@ -87,14 +99,21 @@ a:focus-visible, .button:focus-visible {
     padding: 20px;
     background: #fff;
     border-radius: 8px;
+    min-width: 0;
 }
 
 .form-field { margin: 16px 0; }
 .form-field label { display: block; margin-bottom: 6px; }
-.form-field input, .form-field textarea { box-sizing: border-box; width: 100%; padding: 10px; font: inherit; }
-.error { color: #b42318; }
-.success { color: #18733b; }
+.form-control { display: block; width: 100%; max-width: 100%; padding: 10px; border: 1px solid #89939e; border-radius: 4px; font: inherit; }
+.form-control:focus { outline: 3px solid #9bc7f5; border-color: #2469b2; }
+.form-control[aria-invalid="true"] { border-color: #b42318; }
+.error-list, .error-message { margin: 6px 0 0; padding: 10px 12px; color: #8f1d14; background: #fff0ee; border-left: 4px solid #b42318; }
+.error-list { padding-left: 30px; }
+.success, .empty-state { padding: 12px 16px; border-radius: 6px; }
+.success { color: #145c30; background: #e8f5ec; }
+.empty-state { color: #444; background: #fff; }
 button { border: 0; cursor: pointer; font: inherit; }
+button:hover, .button:hover { background: #2469b2; }
 
 .event-card p {
     margin: 0 0 10px;
@@ -108,12 +127,15 @@ button { border: 0; cursor: pointer; font: inherit; }
 }
 
 .event-image {
+    display: block;
     width: 100%;
     max-height: 300px;
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 12px;
 }
+
+.event-detail .event-image { max-height: 480px; }
 
 .event-card .location,
 .event-card .capacity {
@@ -124,6 +146,11 @@ button { border: 0; cursor: pointer; font: inherit; }
 
 @media (max-width: 480px) {
     main { padding: 16px 12px; }
-    .site-header { align-items: flex-start; flex-direction: column; }
+    .site-header { padding: 14px 12px; }
+    .site-header nav { gap: 8px 16px; }
     .events { margin-top: 16px; }
+    .event-card, .event-detail, .registration-form { padding: 14px; }
+    .event-detail h1 { font-size: 1.6rem; }
+    .button { max-width: 100%; text-align: center; }
+    .registration-form button { width: 100%; }
 }
