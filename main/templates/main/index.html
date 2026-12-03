@@ -3,6 +3,10 @@
 {% block title %}Главная{% endblock %}
 
 {% block content %}
+    <section class="intro">
+        <h1>EventHub — мероприятия для вас</h1>
+        <p>Находите интересные события и выбирайте то, что подходит именно вам. Просматривайте программу и отправляйте заявку на участие онлайн.</p>
+    </section>
     <section>
         <h2 class="section-title">Ближайшие мероприятия</h2>
         <div class="events">
@@ -15,8 +19,9 @@
                     <p><a href="{% url 'event_detail' event.id %}">Подробнее</a></p>
                 </article>
             {% empty %}
-                <p class="empty-state">Ближайших мероприятий пока нет. <a href="{% url 'event_list' %}">Посмотреть все опубликованные мероприятия</a>.</p>
+                <p class="empty-state">Ближайших мероприятий пока нет.</p>
             {% endfor %}
         </div>
+        <p class="all-events-link"><a class="button" href="{% url 'event_list' %}">Все мероприятия</a></p>
     </section>
 {% endblock %}

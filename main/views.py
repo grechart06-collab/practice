@@ -5,7 +5,7 @@ from django.template import TemplateDoesNotExist
 from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.utils import timezone
-from .forms import RegistrationForm
+from .forms import ContactForm, RegistrationForm
 from .models import Event, Registration
 
 logger = logging.getLogger(__name__)
@@ -19,6 +19,27 @@ def index(request):
 def event_list(request):
     events = Event.objects.filter(is_published=True).order_by('date')
     return render(request, 'main/events.html', {'events': events})
+
+
+def about(request):
+    return render(request, 'main/about.html')
+
+
+def contacts(request):
+    form = ContactForm(request.POST if request.method == 'POST' else None)
+    success = False
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        form = ContactForm()
+        success = True
+
+    for field in form:
+        if field.errors:
+            field.field.widget.attrs['aria-invalid'] = 'true'
+            field.field.widget.attrs['aria-describedby'] = f'{field.auto_id}_errors'
+
+    return render(request, 'main/contacts.html', {'form': form, 'success': success})
 
 
 def event_detail(request, event_id):
