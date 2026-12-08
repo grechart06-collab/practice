@@ -1,0 +1,15 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Подтверждение заявки{% endblock %}
+
+{% block content %}
+    <section class="intro verification-page">
+        {% if verified %}
+            <h1>Ваша заявка одобрена</h1>
+        {% else %}
+            <h1>Подтверждение заявки</h1>
+            <p>Нет новой заявки для подтверждения.</p>
+        {% endif %}
+        <a class="button" href="{% url 'home' %}">На главную</a>
+    </section>
+{% endblock %}

@@ -6,7 +6,6 @@
     <section class="registration-form">
         <h1>Контакты</h1>
         <p>Оставьте сообщение, и мы сможем связаться с вами по указанной почте.</p>
-        {% if success %}<p class="success" role="status">Сообщение отправлено. Спасибо за обратную связь!</p>{% endif %}
         <form method="post">
             {% csrf_token %}
             {% if form.non_field_errors %}

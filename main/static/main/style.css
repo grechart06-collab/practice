@@ -47,6 +47,30 @@ main {
     background: #fff;
 }
 
+.messages, .pagination {
+    max-width: 1000px;
+    margin: 16px auto;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 6px;
+    color: #145c30;
+    background: #e8f5ec;
+}
+
+.message.error { color: #8f1d14; background: #fff0ee; }
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pagination a { padding: 8px 12px; }
+
 .footer-content {
     max-width: 1000px;
     margin: 0 auto;
@@ -134,6 +158,8 @@ a:hover { color: #2469b2; }
     border-radius: 8px;
     min-width: 0;
 }
+
+.verification-form { margin-top: 10px; }
 
 .form-field { margin: 16px 0; }
 .form-field label { display: block; margin-bottom: 6px; }
